@@ -8,6 +8,7 @@ type Props = {
   title: string;
   durationLabel: string;
   description: string;
+  kindLabel?: string;
 };
 
 function formatTime(seconds: number) {
@@ -17,7 +18,14 @@ function formatTime(seconds: number) {
   return `${m}:${s.toString().padStart(2, "0")}`;
 }
 
-export function VideoPlayer({ src, poster, title, durationLabel, description }: Props) {
+export function VideoPlayer({
+  src,
+  poster,
+  title,
+  durationLabel,
+  description,
+  kindLabel = "Episode preview",
+}: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
@@ -86,7 +94,9 @@ export function VideoPlayer({ src, poster, title, durationLabel, description }: 
               <p id={labelId} className="es-video-title">
                 {title}
               </p>
-              <p className="es-video-kind">Episode preview · {durationLabel}</p>
+              <p className="es-video-kind">
+                {kindLabel} · {durationLabel}
+              </p>
             </div>
             <div className="es-video-meter">
               <span className="es-video-time">{formatTime(time)}</span>

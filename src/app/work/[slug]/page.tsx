@@ -116,7 +116,8 @@ export default async function ProjectPage({ params }: Props) {
           <VideoPlayer
             src={project.video}
             poster={project.hero}
-            title="Season 01 · Episode 02 · Something Feels Off"
+            title="Something Feels Off"
+            kindLabel="Season 01 · Episode 02"
             durationLabel="20 sec"
             description={echoStrikeCase.episodeAlt}
           />

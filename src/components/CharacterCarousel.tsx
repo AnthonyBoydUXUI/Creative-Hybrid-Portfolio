@@ -114,13 +114,18 @@ export function CharacterCarousel({ characters }: { characters: Character[] }) {
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
       >
-        <Image
-          src={current.src}
-          alt={current.alt}
-          width={current.width}
-          height={current.height}
-          sizes="(max-width: 800px) 100vw, 36rem"
-        />
+        <div className="es-carousel-media">
+          <Image
+            key={current.src}
+            src={current.src}
+            alt={current.alt}
+            width={current.width}
+            height={current.height}
+            sizes="(max-width: 800px) 100vw, 36rem"
+            priority
+            style={{ width: "auto", height: "auto", maxWidth: "100%", maxHeight: "36rem" }}
+          />
+        </div>
         <figcaption>
           <strong>{current.name}</strong>
           <span className="eyebrow"> · {current.role}</span>
