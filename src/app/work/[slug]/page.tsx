@@ -6,6 +6,7 @@ import { AudioPlayer } from "@/components/AudioPlayer";
 import { EchoStrikeBody } from "@/components/EchoStrikeBody";
 import { KarateKidBody } from "@/components/KarateKidBody";
 import { TeamStatusBody } from "@/components/TeamStatusBody";
+import { VideoPlayer } from "@/components/VideoPlayer";
 import {
   echoStrikeCase,
   getProject,
@@ -111,52 +112,51 @@ export default async function ProjectPage({ params }: Props) {
       </header>
 
       <div className="wrap" style={{ marginTop: "2rem" }}>
-        <div
-          className={slug === "team-status-system" ? "ts-hero" : slug === "echostrike" ? "es-hero" : undefined}
-          style={{
-            position: "relative",
-            aspectRatio: slug === "team-status-system" ? "16 / 10" : slug === "echostrike" ? "9 / 16" : "16 / 9",
-            borderRadius: 16,
-            overflow: "hidden",
-            background: "#111",
-          }}
-        >
-          {project.video ? (
-            <video
-              poster={project.hero}
-              controls
-              playsInline
-              preload="metadata"
-              aria-label={slug === "echostrike" ? echoStrikeCase.episodeAlt : project.heroAlt}
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: slug === "echostrike" ? "contain" : "cover",
-                background: "#111",
-              }}
-            >
-              <source src={project.video} type="video/mp4" />
-            </video>
-          ) : (
-            <Image
-              src={project.hero}
-              alt={project.heroAlt}
-              fill
-              priority
-              sizes="100vw"
-              style={{
-                objectFit: slug === "team-status-system" ? "contain" : "cover",
-                objectPosition: "center",
-              }}
-            />
-          )}
-        </div>
-        {slug === "echostrike" ? (
-          <details className="ts-readable" style={{ marginTop: "1rem" }}>
-            <summary>Episode description (text alternative)</summary>
-            <p>{echoStrikeCase.episodeAlt}</p>
-          </details>
-        ) : null}
+        {slug === "echostrike" && project.video ? (
+          <VideoPlayer
+            src={project.video}
+            poster={project.hero}
+            title="Season 01 · Episode 02 · Something Feels Off"
+            durationLabel="20 sec"
+            description={echoStrikeCase.episodeAlt}
+          />
+        ) : (
+          <div
+            className={slug === "team-status-system" ? "ts-hero" : undefined}
+            style={{
+              position: "relative",
+              aspectRatio: slug === "team-status-system" ? "16 / 10" : "16 / 9",
+              borderRadius: 16,
+              overflow: "hidden",
+              background: "#111",
+            }}
+          >
+            {project.video ? (
+              <video
+                poster={project.hero}
+                controls
+                playsInline
+                preload="metadata"
+                aria-label={project.heroAlt}
+                style={{ width: "100%", height: "100%", objectFit: "cover", background: "#111" }}
+              >
+                <source src={project.video} type="video/mp4" />
+              </video>
+            ) : (
+              <Image
+                src={project.hero}
+                alt={project.heroAlt}
+                fill
+                priority
+                sizes="100vw"
+                style={{
+                  objectFit: slug === "team-status-system" ? "contain" : "cover",
+                  objectPosition: "center",
+                }}
+              />
+            )}
+          </div>
+        )}
       </div>
 
       <div className="wrap" style={{ padding: "3rem 0 4rem" }}>

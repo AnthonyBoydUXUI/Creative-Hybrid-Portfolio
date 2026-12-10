@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { AudioPlayer } from "@/components/AudioPlayer";
+import { CharacterCarousel } from "@/components/CharacterCarousel";
 import { echoStrikeCase } from "@/lib/content";
 
 const es = echoStrikeCase;
@@ -76,39 +77,7 @@ export function EchoStrikeBody() {
       <section>
         <h2>Character development and visual identity</h2>
         <p className="prose">{es.charactersIntro}</p>
-        <div className="es-chars">
-          {es.characters.map((character) => (
-            <details key={character.name} className="es-sheet">
-              <summary>
-                <span className="es-sheet-media">
-                  <Image
-                    src={character.src}
-                    alt=""
-                    width={character.width}
-                    height={character.height}
-                    sizes="(max-width: 700px) 50vw, 16rem"
-                  />
-                </span>
-                <span className="es-sheet-copy">
-                  <span className="eyebrow">{character.role}</span>
-                  <span className="es-sheet-name">{character.name}</span>
-                  <span className="es-sheet-hint">Expand character sheet</span>
-                </span>
-              </summary>
-              <figure>
-                <Image
-                  src={character.src}
-                  alt={character.alt}
-                  width={character.width}
-                  height={character.height}
-                  sizes="(max-width: 800px) 100vw, 40rem"
-                  style={{ width: "100%", height: "auto" }}
-                />
-                <figcaption>{character.note}</figcaption>
-              </figure>
-            </details>
-          ))}
-        </div>
+        <CharacterCarousel characters={es.characters} />
       </section>
 
       <section>
