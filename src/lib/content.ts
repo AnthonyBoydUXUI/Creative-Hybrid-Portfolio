@@ -16,6 +16,24 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "echostrike",
+    title: "ECHOSTRIKE",
+    subtitle: "The Sound of Silence",
+    year: "2026 – Present",
+    role: "Creative Direction / Character Design",
+    client: "Independent animated series",
+    summary:
+      "An original animated series developed as a continuous fictional universe. Season 01 is in production as 20-second micro-episodes — every shot, expression, movement, and line of dialogue has to earn its place.",
+    thumbnail: "/media/echostrike/tile.jpg",
+    thumbnailAlt:
+      "Split portrait of Ian and Vex in the rain: Ian with a gold eye and dark curls on the left, Vex with a purple eye and blue hair on the right, divided by a bolt of light.",
+    hero: "/media/echostrike/poster.jpg",
+    heroAlt:
+      "Ian and Mason sit together above a dusk city skyline. Ian wears green-lit headphones and an orange geometric jacket; Mason wears a black and orange utility jacket.",
+    video: "/video/echostrike-s01e02.mp4",
+    featured: true,
+  },
+  {
     slug: "team-status-system",
     title: "Team-Status System",
     subtitle: "Running process for a distributed engineering team",
@@ -355,6 +373,7 @@ export const tools = [
   "Lovable",
   "Midjourney",
   "ElevenLabs",
+  "HappyWan",
   "Google Whisk",
   "GitHub",
   "Vercel",
@@ -794,6 +813,218 @@ export const teamStatusCase = {
     "The live files contain open findings, private pull-request numbers, and account detail that do not belong in a public portfolio. What follows is the same structure with that detail replaced by placeholders — the mechanism, not a map of the live codebase.",
   followupsNote:
     "The companion followups log is simpler in shape: one dated, append-only entry per finding or decision, each stating what was found, what was decided, and why — never edited after the fact, only added to.",
+};
+
+export const echoStrikeCase = {
+  displayTitle: "ECHOSTRIKE",
+  eyebrow: "Original animated series · 2026 – Present",
+  youtube: "https://youtube.com/@echostrikeseries",
+  heroMeta: [
+    { label: "Role", value: "Creative Direction / Character Design" },
+    { label: "Project", value: "Independent animated series" },
+    { label: "Category", value: "Creative Direction / Character Design" },
+    { label: "Status", value: "Season 01 in production" },
+    { label: "Year", value: "2026 – Present" },
+  ],
+  overview: [
+    "ECHOSTRIKE: The Sound of Silence is an original animated series directed as a continuous fictional universe rather than a set of standalone clips. Character relationships, motivations, and emotional development shape the narrative. Each micro-episode is storyboarded to move that larger story forward while holding a distinct emotional beat.",
+    "The work on this page is AI-assisted creative production under human creative direction. I am not claiming to have illustrated or animated every frame by hand. The case study shows how the series is directed, refined, and published.",
+  ],
+  origin: [
+    "The original concept was developed with my sons as a comic. After they watched the first animated concept, my 12-year-old suggested the 20-second episodic format — short enough to finish, long enough to carry a feeling.",
+    "That constraint became the production rule: every shot, expression, movement, and line of dialogue must serve a purpose. Season 01 is being built inside that limit, one published beat at a time.",
+  ],
+  charactersIntro:
+    "Visual identity started with character sheets: silhouette, face, palette, and costume as one system. The sheets below are the approved designs used in production — not regenerated for this case study.",
+  characters: [
+    {
+      name: "Ian",
+      role: "Crew",
+      src: "/media/echostrike/ian.jpg",
+      width: 325,
+      height: 527,
+      alt: "Character sheet for Ian: gold eyes, dark curls, green-lit headphones, orange and green geometric jacket, and cargo trousers.",
+      note: "Headphones are part of the character, not an accessory. Streetwear geometry and a high-energy palette make him readable in a 20-second frame.",
+    },
+    {
+      name: "Mason",
+      role: "Crew",
+      src: "/media/echostrike/mason.jpg",
+      width: 283,
+      height: 527,
+      alt: "Character sheet for Mason: short curls, black and orange utility jacket, cargo pockets, and color-blocked sneakers.",
+      note: "Utility tailoring and a cooler stance. In Episode 02 he shares the quiet opening beat with Ian.",
+    },
+    {
+      name: "Lina",
+      role: "Crew",
+      src: "/media/echostrike/lina.jpg",
+      width: 523,
+      height: 1024,
+      alt: "Character sheet for Lina: gold loc-style curls, teal cropped harness, tan cargo trousers, gold hoops, and layered belts.",
+      note: "Apparel as posture: cropped structure, gold jewelry, and cargo volume that reads as confidence before any line is spoken.",
+    },
+    {
+      name: "Ella",
+      role: "Crew",
+      src: "/media/echostrike/ella.jpg",
+      width: 258,
+      height: 527,
+      alt: "Character sheet for Ella: dark hair in a bun with orange goggles, orange crop top, cargo trousers, and a jacket tied at the waist.",
+      note: "Goggles and orange blocking keep her identifiable in motion. The tied jacket is a fashion beat and a silhouette cue.",
+    },
+    {
+      name: "Kee",
+      role: "Crew",
+      src: "/media/echostrike/kee.jpg",
+      width: 278,
+      height: 527,
+      alt: "Character sheet for Kee: long loc-style braids, gold hoops, lilac cargo trousers, black crop, and yellow hardware.",
+      note: "Lilac and gold against black. Braids and hoop scale are as designed as the clothes — hair is part of the costume system.",
+    },
+    {
+      name: "Zay",
+      role: "Crew",
+      src: "/media/echostrike/zay.jpg",
+      width: 534,
+      height: 1024,
+      alt: "Character sheet for Zay: white loc-style twists, red and black geometric coat, black trousers, and red-black sneakers.",
+      note: "Red/black geometry and a high collar. The coat is a moving graphic, built to hold in stills and in animation.",
+    },
+    {
+      name: "Vex",
+      role: "Antagonist presence",
+      src: "/media/echostrike/vex.jpg",
+      width: 778,
+      height: 384,
+      alt: "Character sheet for Vex: blue hair, purple geometric armor and cape, gold belt, and a diamond emblem.",
+      note: "Armor and cape as identity. Blue hair and violet geometry oppose the crew’s street palettes without needing exposition.",
+    },
+    {
+      name: "The Silence",
+      role: "Force",
+      src: "/media/echostrike/silence.jpg",
+      width: 757,
+      height: 384,
+      alt: "Character sheet for The Silence: hooded figures in black and violet cloaks, diamond emblems, and glowing visors, shown as a unit.",
+      note: "Uniformity is the design. Identical cloaks and visors erase the individual — the opposite of the crew’s fashion language.",
+    },
+  ],
+  fashion: [
+    "Fashion is not decoration in ECHOSTRIKE. It is how character psychology reads in a 20-second window: who has a name and a look, and who has been reduced to a uniform.",
+    "The crew is built from streetwear, jewelry, hair, and silhouette — orange geometry, lilac cargo, red coats, goggles, headphones. The Silence is built from sameness: hood, cape, diamond mark. Vex sits between those languages as armored presence.",
+    "That split comes from fashion-design practice as much as from animation: palette, proportion, and hardware as storytelling, specified on the sheets before a frame is generated.",
+  ],
+  narrative: [
+    "ECHOSTRIKE is storyboarded as one universe. Relationships and motivation decide what an episode is allowed to do. A micro-episode can only carry one emotional beat, so the beat has to be true to where the characters already are.",
+    "Episode 02, Something Feels Off, is a pacing example, not a plot dump: a quiet rooftop between friends, a title, a shift in Ian’s face, the city, then The Silence on a wet street. The public case study stops at that shape. Season 01 twists stay off this page.",
+  ],
+  stills: [
+    {
+      src: "/media/echostrike/poster.jpg",
+      alt: "Opening beat: Ian and Mason sit together above the city at dusk.",
+      caption: "Opening beat · shared quiet",
+    },
+    {
+      src: "/media/echostrike/still-03.jpg",
+      alt: "Title treatment over Mason: ECHOSTRIKE, The Sound of Silence.",
+      caption: "Title · series identity",
+    },
+    {
+      src: "/media/echostrike/still-11.jpg",
+      alt: "Close-up of Ian as his expression hardens, gold eyes catching the light.",
+      caption: "Turn · something is off",
+    },
+    {
+      src: "/media/echostrike/still-19.jpg",
+      alt: "The Silence stand in formation on a rain-soaked city street at night, visors glowing violet.",
+      caption: "Close · the opposing force",
+    },
+  ],
+  workflowIntro:
+    "The production process is directed, not automated. AI tools generate candidates. Creative direction decides what survives. Responsibility at each stage stays with me.",
+  stages: [
+    {
+      stage: "Stage 01",
+      title: "Creative development",
+      tool: "ChatGPT",
+      body: "Story, concept, and character development. Original ideas, narrative direction, character psychology, and world-building — written and revised as a spec, not as a prompt dump.",
+    },
+    {
+      stage: "Stage 02",
+      title: "Visual development",
+      tool: "Character sheets and storyboards",
+      body: "Apparel direction, character identity, color systems, visual references, and scene composition. Approved sheets are the source of truth for later animation.",
+    },
+    {
+      stage: "Stage 03",
+      title: "Animation",
+      tool: "HappyWan",
+      body: "Script-driven animation generation against those character references, with cinematic direction and visual iteration until a shot holds.",
+    },
+    {
+      stage: "Stage 04",
+      title: "Sound direction",
+      tool: "ElevenLabs",
+      body: "Original musical direction, atmospheric sound, environmental effects, emotional transitions, and suspense — scored to the beat, not added as stock.",
+    },
+    {
+      stage: "Stage 05",
+      title: "Post-production",
+      tool: "Claude Code",
+      body: "Video compositing, editing, audio synchronization, title placement, and production refinements. The cut is a directing pass, not an export.",
+    },
+    {
+      stage: "Stage 06",
+      title: "Distribution",
+      tool: "YouTube and TikTok",
+      body: "Episodic publishing, channel identity, thumbnail design, and audience feedback. The series is released as a channel, not as isolated files.",
+    },
+  ],
+  soundIntro:
+    "Sound carries the 20-second format as much as picture. The three cues below are from Episode 02. None autoplay. Each has a text alternative.",
+  audio: [
+    {
+      src: "/audio/echostrike-instrumental.mp3",
+      title: "Episode 02 · instrumental cue",
+      cover: "/media/echostrike/still-15.jpg",
+      durationLabel: "15 sec",
+      kindLabel: "Original score",
+      captionsSrc: "/audio/echostrike-instrumental.vtt",
+      transcript:
+        "A 15-second original instrumental cue from Season 01, Episode 02. Cinematic and tense, built for a city-night transition. There are no lyrics. This is a directing sample of score, not a finished album cue.",
+    },
+    {
+      src: "/audio/echostrike-mellow.mp3",
+      title: "Episode 02 · mellow alternate",
+      cover: "/media/echostrike/poster.jpg",
+      durationLabel: "15 sec",
+      kindLabel: "Alternate score",
+      captionsSrc: "/audio/echostrike-mellow.vtt",
+      transcript:
+        "A 15-second mellow alternate from the same episode. Warmer and less aggressive than the instrumental cue — tested as an emotional counterweight for the rooftop beat. No lyrics.",
+    },
+    {
+      src: "/audio/echostrike-distant.mp3",
+      title: "Episode 02 · distant presence",
+      cover: "/media/echostrike/still-19.jpg",
+      durationLabel: "4 sec",
+      kindLabel: "Sound effect",
+      captionsSrc: "/audio/echostrike-distant.vtt",
+      transcript:
+        "A four-second distant supernatural sound effect. A far-off presence used to mark unease as the episode turns. No speech.",
+    },
+  ],
+  iteration: [
+    "Quality control is a human loop: character sheets lock identity, animation is generated against those references, then shots are kept, recut, or thrown out. The comparison below is visual development next to a production still from Episode 02 — same character, different stage of the pipeline.",
+    "Nothing on this page is a claim that the first generate was the final frame.",
+  ],
+  outcomes: [
+    "Season 01 is in production. Episode 02, Something Feels Off, is published as a 20-second vertical episode and is the hero on this page.",
+    "The series lives on the ECHOSTRIKE channel. This case study does not invent view counts, awards, or a completed season.",
+  ],
+  episodeAlt:
+    "Season 01, Episode 02 — Something Feels Off. Twenty seconds. Two friends sit above the city at dusk. The series title appears. The mood shifts on Ian’s face. The camera finds the city, then The Silence standing in the rain. Dialogue and score are in the video; this text is the visual alternative. Major Season 01 plot is not described here.",
 };
 
 export function getProject(slug: string) {

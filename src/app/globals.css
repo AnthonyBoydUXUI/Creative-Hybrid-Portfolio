@@ -1003,6 +1003,192 @@ select {
   margin-top: 0.35rem;
 }
 
+.es-hero {
+  max-width: min(22.5rem, 100%);
+  margin-inline: auto;
+  background: #0a0a0a;
+}
+
+.es-hero-note {
+  margin: 0.85rem auto 0;
+  max-width: 40rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.es-body {
+  display: grid;
+  gap: 2.75rem;
+}
+
+.es-body h2 {
+  margin: 0 0 0.85rem;
+}
+
+.es-body h3 {
+  margin: 0.2rem 0 0.4rem;
+  letter-spacing: -0.03em;
+}
+
+.es-body .prose + .prose {
+  margin-top: 1rem;
+}
+
+.es-logo {
+  margin: 0;
+  padding: 1.15rem 1.25rem;
+  border-radius: 16px;
+  background: #0a0a0a;
+  display: flex;
+  justify-content: center;
+}
+
+.es-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.es-link-note {
+  margin: 0.65rem 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.es-chars {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.15rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+.es-sheet {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg-elev);
+  overflow: hidden;
+}
+
+.es-sheet summary {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 0.85rem;
+  align-items: center;
+  cursor: pointer;
+  min-height: 2.75rem;
+  padding: 0.75rem;
+  list-style: none;
+}
+
+.es-sheet summary::-webkit-details-marker {
+  display: none;
+}
+
+.es-sheet summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.es-sheet-media {
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f4f1eb;
+}
+
+.es-sheet-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.es-sheet-copy {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.es-sheet-name {
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.es-sheet-hint {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.es-sheet figure {
+  margin: 0;
+  padding: 0 0.75rem 0.9rem;
+  background: #f4f1eb;
+}
+
+.es-sheet figcaption {
+  padding: 0.75rem 0.15rem 0;
+  color: #5b574f;
+  font-size: 0.9375rem;
+  background: #f4f1eb;
+}
+
+.es-stills,
+.es-compare {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.15rem;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+}
+
+.es-frame {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+.es-frame img {
+  display: block;
+}
+
+.es-frame figcaption {
+  padding: 0.75rem 0.15rem 0;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.es-stages {
+  list-style: none;
+  padding: 0;
+  margin: 1.15rem 0 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+}
+
+.es-stages li {
+  padding: 1.1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg-elev);
+}
+
+.es-stages p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.es-audio {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.15rem;
+}
+
 @media (max-width: 640px) {
   .kk-flow li:not(:last-child)::after {
     content: "↓";
