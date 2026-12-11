@@ -1080,11 +1080,35 @@ select {
 
 .es-body h2 {
   margin: 0 0 0.85rem;
+  font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
 }
 
 .es-body h3 {
-  margin: 0.2rem 0 0.4rem;
+  margin: 1.65rem 0 0.5rem;
+  font-size: 1.0625rem;
+  font-weight: 650;
   letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+.es-chapter .eyebrow {
+  margin: 0 0 0.35rem;
+}
+
+.es-chapter-lede {
+  margin: 0 0 1.15rem;
+  max-width: min(40rem, 100%);
+}
+
+.es-chapter .es-comic {
+  margin-top: 0;
+}
+
+.es-stages h3 {
+  margin: 0.2rem 0 0.4rem;
 }
 
 .es-body .prose + .prose {
@@ -1523,12 +1547,26 @@ select {
 }
 
 .es-wall-layer video {
+  position: relative;
+  z-index: 0;
+  object-fit: cover;
   cursor: pointer;
+}
+
+.es-wall-poster {
+  z-index: 1;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.es-wall-poster.is-hidden {
+  opacity: 0;
 }
 
 .es-wall-play {
   position: absolute;
   inset: 50% auto auto 50%;
+  z-index: 2;
   transform: translate(-50%, -50%);
   display: grid;
   justify-items: center;
@@ -1563,6 +1601,7 @@ select {
   right: 0.85rem;
   bottom: 0.75rem;
   left: 0.85rem;
+  z-index: 2;
   height: 2px;
   border-radius: 999px;
   background: rgb(255 255 255 / 0.22);

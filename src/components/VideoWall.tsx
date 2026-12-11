@@ -199,6 +199,14 @@ export function VideoWall({ background, backgroundAlt, logo, youtube, handle, ep
             }}
           >
             <div className={`es-wall-layer${isVideo ? " is-shown" : ""}`}>
+              <Image
+                src={episode.poster}
+                alt=""
+                fill
+                sizes="(max-width: 700px) 70vw, 22rem"
+                priority
+                className={`es-wall-poster${playing ? " is-hidden" : ""}`}
+              />
               <video
                 ref={videoRef}
                 poster={episode.poster}
@@ -210,7 +218,12 @@ export function VideoWall({ background, backgroundAlt, logo, youtube, handle, ep
                 onPause={() => setPlaying(false)}
                 onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
                 onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
-                onEnded={() => setPlaying(false)}
+                onEnded={() => {
+                  const node = videoRef.current;
+                  if (node) node.currentTime = 0;
+                  setPlaying(false);
+                  setTime(0);
+                }}
               >
                 <source src={episode.src} type="video/mp4" />
               </video>

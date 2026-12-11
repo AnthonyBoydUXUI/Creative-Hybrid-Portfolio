@@ -833,21 +833,22 @@ export const echoStrikeCase = {
     "ECHOSTRIKE: The Sound of Silence is an original animated series directed as a continuous fictional universe rather than a set of standalone clips. Character relationships, motivations, and emotional development shape the narrative. Each micro-episode is storyboarded to move that larger story forward while holding a distinct emotional beat.",
     "The work on this page is AI-assisted creative production under human creative direction. I am not claiming to have illustrated or animated every frame by hand. The case study shows how the series is directed, refined, and published.",
   ],
+  chapter: {
+    kicker: "Chapter 01",
+    title: "The Sound of Silence",
+    lede: "The manga draft the micro-series grows from. Visual identity started with character sheets: silhouette, face, palette, and costume as one system.",
+  },
   origin: [
     "The original concept was developed with my sons as a comic. After they watched the first animated concept, my 12-year-old suggested the 20-second episodic format — short enough to finish, long enough to carry a feeling.",
     "That constraint became the production rule: every shot, expression, movement, and line of dialogue must serve a purpose. Season 01 is being built inside that limit, one published beat at a time.",
   ],
   comic: {
     src: "/media/echostrike/chapter-01.jpg",
-    width: 714,
-    height: 472,
+    width: 2856,
+    height: 1888,
     kicker: "Original comic",
-    title: "Chapter 01 — The Sound of Silence",
-    caption: "The manga draft the micro-series grows from.",
     alt: "Original ECHOSTRIKE Chapter 01 comic: a ten-page color spread introducing the Echo Crew and the world the micro-series grows from.",
   },
-  charactersIntro:
-    "Visual identity started with character sheets: silhouette, face, palette, and costume as one system.",
   characters: [
     {
       name: "Ian",
