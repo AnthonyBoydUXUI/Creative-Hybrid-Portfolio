@@ -11,9 +11,9 @@ export function EchoStrikeBody() {
         <Image
           src="/media/echostrike/banner.jpg"
           alt="ECHOSTRIKE: The Sound of Silence, title over a night city river — teal towers to the left, a violet skyline and moon to the right."
-          width={1024}
-          height={576}
+          fill
           sizes="(max-width: 800px) 100vw, 68rem"
+          style={{ objectFit: "cover", objectPosition: "center" }}
           priority
         />
       </p>
