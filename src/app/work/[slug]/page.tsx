@@ -118,6 +118,7 @@ export default async function ProjectPage({ params }: Props) {
           backgroundAlt={echoStrikeCase.wall.backgroundAlt}
           logo={echoStrikeCase.wall.logo}
           youtube={echoStrikeCase.youtube}
+          handle={echoStrikeCase.channelHandle}
           episode={echoStrikeCase.wall.episode}
           characters={echoStrikeCase.characters}
         />
