@@ -116,11 +116,10 @@ export default async function ProjectPage({ params }: Props) {
         <VideoWall
           background={echoStrikeCase.wall.background}
           backgroundAlt={echoStrikeCase.wall.backgroundAlt}
-          kicker={echoStrikeCase.wall.kicker}
-          title={echoStrikeCase.wall.title}
-          clips={echoStrikeCase.wall.clips}
-          description={echoStrikeCase.episodeAlt}
+          logo={echoStrikeCase.wall.logo}
           youtube={echoStrikeCase.youtube}
+          episode={echoStrikeCase.wall.episode}
+          characters={echoStrikeCase.characters}
         />
       ) : (
         <div className="wrap" style={{ marginTop: "2rem" }}>

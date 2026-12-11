@@ -51,11 +51,11 @@ export function AudioPlayer({
   }
 
   return (
-    <figure style={{ margin: 0 }}>
+    <figure className="player-block">
       <div className="player">
         <Image className="player-cover" src={cover} alt="" width={140} height={140} />
-        <div style={{ display: "grid", gap: "0.55rem", minWidth: 0 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+        <div className="player-body">
+          <div className="player-head">
             <button type="button" className="icon-btn" onClick={toggle} aria-label={playing ? pauseLabel : playLabel}>
               {playing ? (
                 <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
@@ -68,17 +68,15 @@ export function AudioPlayer({
                 </svg>
               )}
             </button>
-            <div style={{ minWidth: 0 }}>
-              <p style={{ margin: 0, fontWeight: 650, letterSpacing: "-0.02em" }}>{title}</p>
-              <p style={{ margin: 0, color: "var(--muted)", fontSize: "0.875rem" }}>
+            <div className="player-copy">
+              <p className="player-title">{title}</p>
+              <p className="player-meta">
                 {kindLabel} · {durationLabel}
               </p>
             </div>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "auto 1fr auto", gap: "0.65rem", alignItems: "center" }}>
-            <span style={{ fontVariantNumeric: "tabular-nums", fontSize: "0.8rem", color: "var(--muted)" }}>
-              {formatTime(time)}
-            </span>
+          <div className="player-timeline">
+            <span className="player-time">{formatTime(time)}</span>
             <input
               className="player-meter"
               type="range"
@@ -93,9 +91,7 @@ export function AudioPlayer({
                 if (audioRef.current) audioRef.current.currentTime = next;
               }}
             />
-            <span style={{ fontVariantNumeric: "tabular-nums", fontSize: "0.8rem", color: "var(--muted)" }}>
-              {formatTime(duration)}
-            </span>
+            <span className="player-time">{formatTime(duration)}</span>
           </div>
         </div>
         <audio
@@ -111,7 +107,7 @@ export function AudioPlayer({
           {captionsSrc ? <track kind="captions" src={captionsSrc} srcLang="en" label="English" default /> : null}
         </audio>
       </div>
-      <p style={{ margin: "0.85rem 0 0" }}>
+      <p className="player-actions">
         <button
           type="button"
           className="btn btn-ghost"
@@ -123,7 +119,7 @@ export function AudioPlayer({
         </button>
       </p>
       {open ? (
-        <div id={transcriptId} className="prose" style={{ marginTop: "0.85rem", color: "var(--muted)" }}>
+        <div id={transcriptId} className="prose player-transcript">
           {transcript.split("\n\n").map((para) => (
             <p key={para.slice(0, 24)}>{para}</p>
           ))}

@@ -5,37 +5,6 @@ import { echoStrikeCase } from "@/lib/content";
 
 const es = echoStrikeCase;
 
-function Frame({
-  src,
-  alt,
-  caption,
-  width,
-  height,
-  priority = false,
-}: {
-  src: string;
-  alt: string;
-  caption?: string;
-  width: number;
-  height: number;
-  priority?: boolean;
-}) {
-  return (
-    <figure className="es-frame">
-      <Image
-        src={src}
-        alt={alt}
-        width={width}
-        height={height}
-        priority={priority}
-        sizes="(max-width: 800px) 100vw, 68rem"
-        style={{ width: "100%", height: "auto" }}
-      />
-      {caption ? <figcaption>{caption}</figcaption> : null}
-    </figure>
-  );
-}
-
 export function EchoStrikeBody() {
   return (
     <div className="es-body">
@@ -96,18 +65,33 @@ export function EchoStrikeBody() {
             {paragraph}
           </p>
         ))}
-        <div className="es-stills">
-          {es.stills.map((still) => (
-            <Frame
-              key={still.src}
-              src={still.src}
-              alt={still.alt}
-              caption={still.caption}
-              width={1080}
-              height={1920}
-            />
-          ))}
-        </div>
+        <ol className="es-beats" aria-label="Episode 02 pacing, in story order">
+          {es.stills.map((still, index) => {
+            const [title, detail] = still.caption.split(" · ");
+            return (
+              <li key={still.src} className="es-beat">
+                <p className="es-beat-index">
+                  <span className="eyebrow">{String(index + 1).padStart(2, "0")}</span>
+                </p>
+                <figure className="es-beat-frame">
+                  <span className="es-beat-media">
+                    <Image
+                      src={still.src}
+                      alt={still.alt}
+                      width={1080}
+                      height={1920}
+                      sizes="(max-width: 700px) 70vw, 16rem"
+                    />
+                  </span>
+                  <figcaption>
+                    <strong>{title}</strong>
+                    {detail ? <span>{detail}</span> : null}
+                  </figcaption>
+                </figure>
+              </li>
+            );
+          })}
+        </ol>
       </section>
 
       <section>
@@ -154,21 +138,39 @@ export function EchoStrikeBody() {
             {paragraph}
           </p>
         ))}
-        <div className="es-compare">
-          <Frame
-            src="/media/echostrike/ian.jpg"
-            alt="Approved Ian character sheet used as the visual-development source of truth."
-            caption="Visual development · Ian sheet"
-            width={325}
-            height={527}
-          />
-          <Frame
-            src="/media/echostrike/still-11.jpg"
-            alt="Episode 02 production still of Ian, matching the sheet’s face, hair, and headphones."
-            caption="Production still · Episode 02"
-            width={1080}
-            height={1920}
-          />
+        <div className="es-compare" role="group" aria-label="Ian character sheet next to an Episode 02 production still">
+          <figure>
+            <p className="eyebrow">01 · Source</p>
+            <div className="es-compare-stage">
+              <Image
+                src="/media/echostrike/ian.jpg"
+                alt="Approved Ian character sheet used as the visual-development source of truth."
+                width={325}
+                height={527}
+                sizes="(max-width: 800px) 100vw, 28rem"
+              />
+            </div>
+            <figcaption>
+              <strong>Ian sheet</strong>
+              <span>Visual development</span>
+            </figcaption>
+          </figure>
+          <figure>
+            <p className="eyebrow">02 · Frame</p>
+            <div className="es-compare-stage">
+              <Image
+                src="/media/echostrike/still-11.jpg"
+                alt="Episode 02 production still of Ian, matching the sheet’s face, hair, and headphones."
+                width={1080}
+                height={1920}
+                sizes="(max-width: 800px) 100vw, 28rem"
+              />
+            </div>
+            <figcaption>
+              <strong>Episode 02</strong>
+              <span>Production still</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
