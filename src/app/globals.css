@@ -1096,8 +1096,8 @@ select {
   margin: 0;
   width: 100%;
   max-width: 100%;
-  aspect-ratio: 3.25 / 1;
-  border-radius: 12px;
+  aspect-ratio: 5.2 / 1;
+  border-radius: 10px;
   overflow: hidden;
   background: #071018;
 }
@@ -1361,7 +1361,17 @@ select {
 .es-wall-scene {
   position: absolute;
   inset: -8%;
+  z-index: 0;
   animation: es-scene-drift 90s ease-in-out infinite alternate;
+}
+
+.es-wall-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(8 8 10 / 0.28) 0%, rgb(8 8 10 / 0.12) 28%, rgb(8 8 10 / 0.28) 62%, rgb(8 8 10 / 0.78) 100%),
+    linear-gradient(90deg, rgb(8 8 10 / 0.28), transparent 22%, transparent 78%, rgb(8 8 10 / 0.28));
 }
 
 .es-wall-photo {
@@ -1371,25 +1381,39 @@ select {
 
 .es-wall-cloud {
   position: absolute;
-  inset: -8% -18% auto;
-  height: 62%;
+  left: -22%;
+  width: 144%;
+  top: -8%;
+  height: 58%;
+  z-index: 1;
   pointer-events: none;
-  mix-blend-mode: screen;
 }
 
 .es-wall-cloud-a {
   background:
-    radial-gradient(ellipse 46% 28% at 16% 38%, rgb(214 206 224 / 0.16), transparent 72%),
-    radial-gradient(ellipse 34% 22% at 54% 24%, rgb(168 150 190 / 0.12), transparent 74%),
-    radial-gradient(ellipse 50% 32% at 84% 36%, rgb(90 70 130 / 0.14), transparent 76%);
-  animation: es-clouds-a 72s ease-in-out infinite alternate;
+    radial-gradient(ellipse 38% 46% at 14% 48%, rgb(255 250 255 / 0.34), transparent 68%),
+    radial-gradient(ellipse 32% 40% at 46% 28%, rgb(232 224 245 / 0.28), transparent 70%),
+    radial-gradient(ellipse 40% 44% at 82% 42%, rgb(196 186 230 / 0.26), transparent 72%);
+  animation: es-clouds-a 44s ease-in-out infinite alternate;
 }
 
 .es-wall-cloud-b {
+  top: 4%;
+  height: 48%;
   background:
-    radial-gradient(ellipse 40% 24% at 30% 56%, rgb(190 186 210 / 0.1), transparent 72%),
-    radial-gradient(ellipse 48% 26% at 70% 20%, rgb(120 90 150 / 0.12), transparent 74%);
-  animation: es-clouds-b 96s ease-in-out infinite alternate;
+    radial-gradient(ellipse 34% 38% at 28% 52%, rgb(240 236 255 / 0.22), transparent 70%),
+    radial-gradient(ellipse 42% 36% at 72% 30%, rgb(170 160 220 / 0.24), transparent 72%);
+  animation: es-clouds-b 62s ease-in-out infinite alternate;
+}
+
+.es-wall-cloud-c {
+  top: -2%;
+  height: 36%;
+  opacity: 0.7;
+  background:
+    radial-gradient(ellipse 50% 50% at 50% 20%, rgb(255 255 255 / 0.16), transparent 74%),
+    radial-gradient(ellipse 28% 34% at 8% 60%, rgb(210 200 240 / 0.2), transparent 70%);
+  animation: es-clouds-c 80s ease-in-out infinite alternate;
 }
 
 .es-wall.is-away .es-wall-scene,
@@ -1408,29 +1432,29 @@ select {
 
 @keyframes es-clouds-a {
   from {
-    transform: translate3d(-3.2%, 0.6%, 0);
+    transform: translate3d(-6.5%, 1.2%, 0);
   }
   to {
-    transform: translate3d(3.2%, -0.7%, 0);
+    transform: translate3d(6.5%, -1.4%, 0);
   }
 }
 
 @keyframes es-clouds-b {
   from {
-    transform: translate3d(2.6%, -0.5%, 0);
+    transform: translate3d(5.5%, -1%, 0);
   }
   to {
-    transform: translate3d(-2.8%, 0.6%, 0);
+    transform: translate3d(-5.8%, 1.1%, 0);
   }
 }
 
-.es-wall-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgb(8 8 10 / 0.42) 0%, rgb(8 8 10 / 0.18) 32%, rgb(8 8 10 / 0.28) 62%, rgb(8 8 10 / 0.78) 100%),
-    linear-gradient(90deg, rgb(8 8 10 / 0.28), transparent 22%, transparent 78%, rgb(8 8 10 / 0.28));
+@keyframes es-clouds-c {
+  from {
+    transform: translate3d(-3.5%, 0.4%, 0);
+  }
+  to {
+    transform: translate3d(4%, -0.6%, 0);
+  }
 }
 
 .es-wall-inner {
@@ -1730,7 +1754,7 @@ select {
 
 @media (max-width: 700px) {
   .es-banner {
-    aspect-ratio: 2.6 / 1;
+    aspect-ratio: 4.2 / 1;
   }
 
   .es-compare {
