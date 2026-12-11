@@ -42,7 +42,7 @@ export function EchoStrikeBody() {
                 alt={es.comic.alt}
                 width={es.comic.width}
                 height={es.comic.height}
-                sizes="(max-width: 700px) 100vw, 68rem"
+                sizes="(max-width: 700px) 100vw, 32rem"
                 quality={90}
               />
             </div>
