@@ -23,7 +23,7 @@ export const projects: Project[] = [
     role: "Creative Direction / Character Design",
     client: "Independent animated series",
     summary:
-      "An original animated series developed as a continuous fictional universe. Season 01 is in production as 20-second micro-episodes — every shot, expression, movement, and line of dialogue has to earn its place.",
+      "An original animated series developed as a continuous fictional universe. Season 01 is in production as 20-second micro-episodes.",
     thumbnail: "/media/echostrike/tile.jpg",
     thumbnailAlt:
       "Split portrait of Ian and Vex in the rain: Ian with a gold eye and dark curls on the left, Vex with a purple eye and blue hair on the right, divided by a bolt of light.",
