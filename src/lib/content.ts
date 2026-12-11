@@ -835,7 +835,7 @@ export const echoStrikeCase = {
     "That constraint became the production rule: every shot, expression, movement, and line of dialogue must serve a purpose. Season 01 is being built inside that limit, one published beat at a time.",
   ],
   charactersIntro:
-    "Visual identity started with character sheets: silhouette, face, palette, and costume as one system. The roles below come from the original Echo Crew comic — the same names and functions carried into the series. The sheets are the approved production designs, not regenerated for this case study.",
+    "Visual identity started with character sheets: silhouette, face, palette, and costume as one system. Roles come from the original Echo Crew comic — the same names and functions carried into the series. The sheets in the viewer above are the approved production designs, not regenerated for this case study.",
   characters: [
     {
       name: "Ian",

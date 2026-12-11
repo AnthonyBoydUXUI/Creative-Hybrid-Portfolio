@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { AudioPlayer } from "@/components/AudioPlayer";
-import { CharacterCarousel } from "@/components/CharacterCarousel";
 import { echoStrikeCase } from "@/lib/content";
 
 const es = echoStrikeCase;
@@ -46,7 +45,6 @@ export function EchoStrikeBody() {
       <section>
         <h2>Character development and visual identity</h2>
         <p className="prose">{es.charactersIntro}</p>
-        <CharacterCarousel characters={es.characters} />
       </section>
 
       <section>
