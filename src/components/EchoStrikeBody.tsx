@@ -67,6 +67,11 @@ export function EchoStrikeBody() {
       </section>
 
       <section>
+        <h2>Character development and visual identity</h2>
+        <p className="prose">{es.charactersIntro}</p>
+      </section>
+
+      <section>
         <h2>Fashion as a storytelling device</h2>
         {es.fashion.map((paragraph) => (
           <p className="prose" key={paragraph.slice(0, 40)}>

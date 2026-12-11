@@ -846,6 +846,8 @@ export const echoStrikeCase = {
     caption: "The manga draft the micro-series grows from.",
     alt: "Original ECHOSTRIKE Chapter 01 comic: a ten-page color spread introducing the Echo Crew and the world the micro-series grows from.",
   },
+  charactersIntro:
+    "Visual identity started with character sheets: silhouette, face, palette, and costume as one system.",
   characters: [
     {
       name: "Ian",
