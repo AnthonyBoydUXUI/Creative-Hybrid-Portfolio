@@ -51,7 +51,7 @@ export function EchoStrikeBody() {
       </p>
       <p className="es-links">
         <a className="btn btn-primary" href={es.youtube} target="_blank" rel="noreferrer">
-          Watch on YouTube
+          Watch now
         </a>
       </p>
       <p className="es-link-note">Official series channel · @echostrikeseries</p>
@@ -181,7 +181,7 @@ export function EchoStrikeBody() {
         ))}
         <p className="es-links" style={{ marginTop: "1.15rem" }}>
           <a className="btn btn-ghost" href={es.youtube} target="_blank" rel="noreferrer">
-            ECHOSTRIKE on YouTube
+            Watch now
           </a>
         </p>
       </section>

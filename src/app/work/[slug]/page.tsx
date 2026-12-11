@@ -4,9 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AudioPlayer } from "@/components/AudioPlayer";
 import { EchoStrikeBody } from "@/components/EchoStrikeBody";
+import { ProjectCard } from "@/components/ProjectCard";
 import { KarateKidBody } from "@/components/KarateKidBody";
 import { TeamStatusBody } from "@/components/TeamStatusBody";
-import { VideoPlayer } from "@/components/VideoPlayer";
+import { VideoWall } from "@/components/VideoWall";
 import {
   echoStrikeCase,
   getProject,
@@ -111,17 +112,18 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </header>
 
-      <div className="wrap" style={{ marginTop: "2rem" }}>
-        {slug === "echostrike" && project.video ? (
-          <VideoPlayer
-            src={project.video}
-            poster={project.hero}
-            title="Something Feels Off"
-            kindLabel="Season 01 · Episode 02"
-            durationLabel="20 sec"
-            description={echoStrikeCase.episodeAlt}
-          />
-        ) : (
+      {slug === "echostrike" ? (
+        <VideoWall
+          background={echoStrikeCase.wall.background}
+          backgroundAlt={echoStrikeCase.wall.backgroundAlt}
+          kicker={echoStrikeCase.wall.kicker}
+          title={echoStrikeCase.wall.title}
+          clips={echoStrikeCase.wall.clips}
+          description={echoStrikeCase.episodeAlt}
+          youtube={echoStrikeCase.youtube}
+        />
+      ) : (
+        <div className="wrap" style={{ marginTop: "2rem" }}>
           <div
             className={slug === "team-status-system" ? "ts-hero" : undefined}
             style={{
@@ -157,8 +159,8 @@ export default async function ProjectPage({ params }: Props) {
               />
             )}
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       <div className="wrap" style={{ padding: "3rem 0 4rem" }}>
         {slug === "echostrike" ? <EchoStrikeBody /> : null}
@@ -170,16 +172,22 @@ export default async function ProjectPage({ params }: Props) {
         {slug === "maria" ? <MariaBody /> : null}
 
         <nav aria-label="More work" style={{ marginTop: "3rem" }}>
-          <p className="eyebrow">More work</p>
-          <ul style={{ listStyle: "none", padding: 0, display: "grid", gap: "0.4rem" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", gap: "1rem", alignItems: "end", marginBottom: "1.5rem" }}>
+            <div>
+              <p className="eyebrow">More work</p>
+              <p className="display" style={{ fontSize: "clamp(1.6rem, 3vw, 2.2rem)", margin: 0 }}>
+                See results.
+              </p>
+            </div>
+            <Link href="/work">All projects</Link>
+          </div>
+          <div className="project-grid">
             {projects
               .filter((item) => item.slug !== slug)
               .map((item) => (
-                <li key={item.slug}>
-                  <Link href={`/work/${item.slug}`}>{item.title}</Link>
-                </li>
+                <ProjectCard key={item.slug} project={item} />
               ))}
-          </ul>
+          </div>
         </nav>
       </div>
     </article>
