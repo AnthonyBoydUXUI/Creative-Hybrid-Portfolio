@@ -1091,19 +1091,64 @@ select {
   margin-top: 1rem;
 }
 
-.es-logo {
+.es-banner {
   margin: 0;
-  padding: 1.15rem 1.25rem;
   border-radius: 16px;
-  background: #0a0a0a;
-  display: flex;
-  justify-content: center;
+  overflow: hidden;
+  background: #071018;
   max-width: 100%;
 }
 
-.es-logo img {
-  max-width: 100%;
+.es-banner img {
+  display: block;
+  width: 100%;
   height: auto;
+}
+
+.es-comic {
+  margin: 1.15rem 0 0;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.es-comic-frame {
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: #111;
+  max-width: 100%;
+  min-width: 0;
+  scrollbar-width: thin;
+}
+
+.es-comic-sheet {
+  width: max(100%, 58rem);
+  min-width: 58rem;
+}
+
+.es-comic-sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.es-comic figcaption {
+  margin-top: 0.75rem;
+}
+
+.es-comic figcaption .eyebrow {
+  margin: 0;
+}
+
+.es-comic figcaption strong {
+  display: block;
+  margin-top: 0.2rem;
+}
+
+.es-comic figcaption span {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--muted);
 }
 
 .es-links {

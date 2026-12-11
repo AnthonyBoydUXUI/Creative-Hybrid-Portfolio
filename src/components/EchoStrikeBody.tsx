@@ -7,14 +7,14 @@ const es = echoStrikeCase;
 export function EchoStrikeBody() {
   return (
     <div className="es-body">
-      <p className="es-logo">
+      <p className="es-banner">
         <Image
-          src="/media/echostrike/logo.png"
-          alt="ECHOSTRIKE: The Sound of Silence"
+          src="/media/echostrike/banner.jpg"
+          alt="ECHOSTRIKE: The Sound of Silence, title over a night city river — teal towers to the left, a violet skyline and moon to the right."
           width={1024}
-          height={341}
-          sizes="(max-width: 800px) 100vw, 28rem"
-          style={{ width: "min(28rem, 100%)", height: "auto" }}
+          height={576}
+          sizes="(max-width: 800px) 100vw, 68rem"
+          priority
         />
       </p>
       <div className="es-channel">
@@ -46,11 +46,24 @@ export function EchoStrikeBody() {
             {paragraph}
           </p>
         ))}
-      </section>
-
-      <section>
-        <h2>Character development and visual identity</h2>
-        <p className="prose">{es.charactersIntro}</p>
+        <figure className="es-comic">
+          <div className="es-comic-frame">
+            <div className="es-comic-sheet">
+              <Image
+                src={es.comic.src}
+                alt={es.comic.alt}
+                width={es.comic.width}
+                height={es.comic.height}
+                sizes="(max-width: 700px) 58rem, 68rem"
+              />
+            </div>
+          </div>
+          <figcaption>
+            <p className="eyebrow">{es.comic.kicker}</p>
+            <strong>{es.comic.title}</strong>
+            <span>{es.comic.caption}</span>
+          </figcaption>
+        </figure>
       </section>
 
       <section>
