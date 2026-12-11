@@ -1068,7 +1068,7 @@ select {
 
 .es-body {
   display: grid;
-  gap: 2.75rem;
+  gap: 3.5rem;
   min-width: 0;
   max-width: 100%;
 }
@@ -1079,19 +1079,24 @@ select {
 }
 
 .es-body h2 {
-  margin: 0 0 0.85rem;
-  font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+  margin: 0 0 1rem;
+  font-size: clamp(1.9rem, 3.6vw, 2.6rem);
   font-weight: 650;
-  letter-spacing: -0.04em;
-  line-height: 1.15;
+  letter-spacing: -0.05em;
+  line-height: 1.12;
 }
 
 .es-body h3 {
-  margin: 1.65rem 0 0.5rem;
-  font-size: 1.0625rem;
+  margin: 1.85rem 0 0.55rem;
+  font-size: clamp(1.2rem, 1.8vw, 1.4rem);
   font-weight: 650;
   letter-spacing: -0.03em;
   line-height: 1.25;
+}
+
+.es-body > section:not(.es-chapter) {
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--line);
 }
 
 .es-chapter .eyebrow {
@@ -1104,7 +1109,11 @@ select {
 }
 
 .es-chapter .es-comic {
-  margin-top: 0;
+  width: 100vw;
+  max-width: none;
+  margin-top: 0.15rem;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
 }
 
 .es-stages h3 {
@@ -1139,8 +1148,11 @@ select {
 
 .es-comic-frame {
   overflow-x: auto;
-  border-radius: 16px;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 0;
   border: 1px solid var(--line);
+  border-left: 0;
+  border-right: 0;
   background: #111;
   max-width: 100%;
   min-width: 0;
@@ -1148,18 +1160,20 @@ select {
 }
 
 .es-comic-sheet {
-  width: max(100%, 58rem);
-  min-width: 58rem;
+  width: 178.5rem;
+  min-width: 178.5rem;
 }
 
 .es-comic-sheet img {
   display: block;
-  width: 100%;
+  width: 178.5rem;
+  max-width: none;
   height: auto;
 }
 
 .es-comic figcaption {
   margin-top: 0.75rem;
+  padding-inline: max(var(--gutter), calc(50vw - var(--measure) / 2));
 }
 
 .es-comic figcaption .eyebrow {
