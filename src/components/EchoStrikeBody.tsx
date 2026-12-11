@@ -42,13 +42,16 @@ export function EchoStrikeBody() {
                 alt={es.comic.alt}
                 width={es.comic.width}
                 height={es.comic.height}
-                sizes="(max-width: 700px) 928px, 1100px"
+                sizes="2856px"
                 quality={90}
+                priority
+                unoptimized
               />
             </div>
           </div>
           <figcaption>
             <p className="eyebrow">{es.comic.kicker}</p>
+            <span>{es.comic.note}</span>
           </figcaption>
         </figure>
         <h3>Project overview</h3>
