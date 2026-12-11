@@ -3,9 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AudioPlayer } from "@/components/AudioPlayer";
+import { EchoStrikeBody } from "@/components/EchoStrikeBody";
 import { KarateKidBody } from "@/components/KarateKidBody";
 import { TeamStatusBody } from "@/components/TeamStatusBody";
+import { VideoPlayer } from "@/components/VideoPlayer";
 import {
+  echoStrikeCase,
   getProject,
   karateKidCase,
   lionessCase,
@@ -47,14 +50,24 @@ export default async function ProjectPage({ params }: Props) {
             <span>{project.title}</span>
           </p>
           <p className="eyebrow" style={{ marginTop: "1.5rem" }}>
-            {slug === "karate-kid-legends" ? karateKidCase.eyebrow : `${project.year} · ${project.client}`}
+            {slug === "karate-kid-legends"
+              ? karateKidCase.eyebrow
+              : slug === "echostrike"
+                ? echoStrikeCase.eyebrow
+                : `${project.year} · ${project.client}`}
           </p>
-          <h1 className="display">{slug === "karate-kid-legends" ? karateKidCase.displayTitle : project.title}</h1>
+          <h1 className="display">
+            {slug === "karate-kid-legends"
+              ? karateKidCase.displayTitle
+              : slug === "echostrike"
+                ? echoStrikeCase.displayTitle
+                : project.title}
+          </h1>
           <p className="lede">{project.summary}</p>
           <dl
-            className={slug === "karate-kid-legends" ? "kk-meta" : undefined}
+            className={slug === "karate-kid-legends" || slug === "echostrike" ? "kk-meta" : undefined}
             style={
-              slug === "karate-kid-legends"
+              slug === "karate-kid-legends" || slug === "echostrike"
                 ? undefined
                 : {
                     display: "grid",
@@ -71,6 +84,13 @@ export default async function ProjectPage({ params }: Props) {
                     <dd style={{ margin: "0.35rem 0 0" }}>{item.value}</dd>
                   </div>
                 ))
+              : slug === "echostrike"
+                ? echoStrikeCase.heroMeta.map((item) => (
+                    <div key={item.label}>
+                      <dt className="eyebrow">{item.label}</dt>
+                      <dd style={{ margin: "0.35rem 0 0" }}>{item.value}</dd>
+                    </div>
+                  ))
               : (
                   <>
                     <div>
@@ -92,44 +112,56 @@ export default async function ProjectPage({ params }: Props) {
       </header>
 
       <div className="wrap" style={{ marginTop: "2rem" }}>
-        <div
-          className={slug === "team-status-system" ? "ts-hero" : undefined}
-          style={{
-            position: "relative",
-            aspectRatio: slug === "team-status-system" ? "16 / 10" : "16 / 9",
-            borderRadius: 16,
-            overflow: "hidden",
-            background: "#111",
-          }}
-        >
-          {project.video ? (
-            <video
-              poster={project.hero}
-              controls
-              playsInline
-              preload="metadata"
-              aria-label={project.heroAlt}
-              style={{ width: "100%", height: "100%", objectFit: "cover", background: "#111" }}
-            >
-              <source src={project.video} type="video/mp4" />
-            </video>
-          ) : (
-            <Image
-              src={project.hero}
-              alt={project.heroAlt}
-              fill
-              priority
-              sizes="100vw"
-              style={{
-                objectFit: slug === "team-status-system" ? "contain" : "cover",
-                objectPosition: "center",
-              }}
-            />
-          )}
-        </div>
+        {slug === "echostrike" && project.video ? (
+          <VideoPlayer
+            src={project.video}
+            poster={project.hero}
+            title="Something Feels Off"
+            kindLabel="Season 01 · Episode 02"
+            durationLabel="20 sec"
+            description={echoStrikeCase.episodeAlt}
+          />
+        ) : (
+          <div
+            className={slug === "team-status-system" ? "ts-hero" : undefined}
+            style={{
+              position: "relative",
+              aspectRatio: slug === "team-status-system" ? "16 / 10" : "16 / 9",
+              borderRadius: 16,
+              overflow: "hidden",
+              background: "#111",
+            }}
+          >
+            {project.video ? (
+              <video
+                poster={project.hero}
+                controls
+                playsInline
+                preload="metadata"
+                aria-label={project.heroAlt}
+                style={{ width: "100%", height: "100%", objectFit: "cover", background: "#111" }}
+              >
+                <source src={project.video} type="video/mp4" />
+              </video>
+            ) : (
+              <Image
+                src={project.hero}
+                alt={project.heroAlt}
+                fill
+                priority
+                sizes="100vw"
+                style={{
+                  objectFit: slug === "team-status-system" ? "contain" : "cover",
+                  objectPosition: "center",
+                }}
+              />
+            )}
+          </div>
+        )}
       </div>
 
       <div className="wrap" style={{ padding: "3rem 0 4rem" }}>
+        {slug === "echostrike" ? <EchoStrikeBody /> : null}
         {slug === "team-status-system" ? <TeamStatusBody /> : null}
         {slug === "karate-kid-legends" ? <KarateKidBody /> : null}
         {slug === "vehicle-onboarding" ? <VoaBody /> : null}
@@ -163,6 +195,10 @@ function VoaBody() {
         cover={voa.audio.cover}
         transcript={voa.audio.transcript}
         durationLabel={voa.audio.durationLabel}
+        kindLabel="Voice prototype"
+        playLabel="Play Aria voice"
+        pauseLabel="Pause Aria voice"
+        captionsSrc="/audio/aria-onboarding.vtt"
       />
       <section>
         <h2>Problem</h2>

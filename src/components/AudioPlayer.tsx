@@ -9,6 +9,10 @@ type Props = {
   cover: string;
   transcript: string;
   durationLabel: string;
+  kindLabel?: string;
+  playLabel?: string;
+  pauseLabel?: string;
+  captionsSrc?: string;
 };
 
 function formatTime(seconds: number) {
@@ -18,7 +22,17 @@ function formatTime(seconds: number) {
   return `${m}:${s.toString().padStart(2, "0")}`;
 }
 
-export function AudioPlayer({ src, title, cover, transcript, durationLabel }: Props) {
+export function AudioPlayer({
+  src,
+  title,
+  cover,
+  transcript,
+  durationLabel,
+  kindLabel = "Audio",
+  playLabel = "Play audio",
+  pauseLabel = "Pause audio",
+  captionsSrc,
+}: Props) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
@@ -39,16 +53,10 @@ export function AudioPlayer({ src, title, cover, transcript, durationLabel }: Pr
   return (
     <figure style={{ margin: 0 }}>
       <div className="player">
-        <Image
-          className="player-cover"
-          src={cover}
-          alt=""
-          width={140}
-          height={140}
-        />
+        <Image className="player-cover" src={cover} alt="" width={140} height={140} />
         <div style={{ display: "grid", gap: "0.55rem", minWidth: 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-            <button type="button" className="icon-btn" onClick={toggle} aria-label={playing ? "Pause Aria voice" : "Play Aria voice"}>
+            <button type="button" className="icon-btn" onClick={toggle} aria-label={playing ? pauseLabel : playLabel}>
               {playing ? (
                 <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
                   <rect x="6" y="5" width="4" height="14" fill="currentColor" />
@@ -63,7 +71,7 @@ export function AudioPlayer({ src, title, cover, transcript, durationLabel }: Pr
             <div style={{ minWidth: 0 }}>
               <p style={{ margin: 0, fontWeight: 650, letterSpacing: "-0.02em" }}>{title}</p>
               <p style={{ margin: 0, color: "var(--muted)", fontSize: "0.875rem" }}>
-                Voice prototype · {durationLabel}
+                {kindLabel} · {durationLabel}
               </p>
             </div>
           </div>
@@ -78,7 +86,7 @@ export function AudioPlayer({ src, title, cover, transcript, durationLabel }: Pr
               max={duration || 0}
               step={0.1}
               value={time}
-              aria-label="Playback position"
+              aria-label={`Playback position for ${title}`}
               onChange={(event) => {
                 const next = Number(event.target.value);
                 setTime(next);
@@ -100,7 +108,7 @@ export function AudioPlayer({ src, title, cover, transcript, durationLabel }: Pr
           onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
           onEnded={() => setPlaying(false)}
         >
-          <track kind="captions" src="/audio/aria-onboarding.vtt" srcLang="en" label="English" default />
+          {captionsSrc ? <track kind="captions" src={captionsSrc} srcLang="en" label="English" default /> : null}
         </audio>
       </div>
       <p style={{ margin: "0.85rem 0 0" }}>
@@ -121,7 +129,9 @@ export function AudioPlayer({ src, title, cover, transcript, durationLabel }: Pr
           ))}
         </div>
       ) : null}
-      <figcaption className="sr-only">{title}. {durationLabel}.</figcaption>
+      <figcaption className="sr-only">
+        {title}. {kindLabel}. {durationLabel}.
+      </figcaption>
     </figure>
   );
 }
