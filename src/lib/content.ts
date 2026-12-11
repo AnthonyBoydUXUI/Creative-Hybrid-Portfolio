@@ -18,7 +18,7 @@ export const projects: Project[] = [
   {
     slug: "echostrike",
     title: "ECHOSTRIKE",
-    subtitle: "The Sound of Silence",
+    subtitle: "Original animated series · The Sound of Silence",
     year: "2026 – Present",
     role: "Creative Direction / Character Design",
     client: "Independent animated series",
@@ -818,7 +818,7 @@ export const teamStatusCase = {
 export const echoStrikeCase = {
   displayTitle: "ECHOSTRIKE",
   eyebrow: "Original animated series · 2026 – Present",
-  youtube: "https://youtube.com/@echostrikeseries",
+  youtube: "https://youtube.com/@echostrikeseries?si=cLDdPAwmKlIljcrt",
   heroMeta: [
     { label: "Role", value: "Creative Direction / Character Design" },
     { label: "Project", value: "Independent animated series" },
@@ -941,6 +941,60 @@ export const echoStrikeCase = {
       caption: "Close · the opposing force",
     },
   ],
+  wall: {
+    background: "/media/echostrike/world.jpg",
+    backgroundAlt:
+      "ECHOSTRIKE city at night: green-lit towers on the left, violet towers on the right, a river and bridges between them under a dark sky.",
+    kicker: "Season 01 · Episode 02",
+    title: "Something Feels Off",
+    clips: [
+      {
+        id: "episode",
+        kind: "video" as const,
+        src: "/video/echostrike-s01e02.mp4",
+        poster: "/media/echostrike/poster.jpg",
+        title: "Something Feels Off",
+        caption: "20 sec",
+        alt: "Season 01, Episode 02 — Something Feels Off. Twenty-second preview.",
+      },
+      {
+        id: "open",
+        kind: "still" as const,
+        src: "/media/echostrike/poster.jpg",
+        poster: "/media/echostrike/poster.jpg",
+        title: "Opening beat",
+        caption: "Shared quiet",
+        alt: "Opening beat: Ian and Mason sit together above the city at dusk.",
+      },
+      {
+        id: "title-card",
+        kind: "still" as const,
+        src: "/media/echostrike/still-03.jpg",
+        poster: "/media/echostrike/still-03.jpg",
+        title: "Title",
+        caption: "Series identity",
+        alt: "Title treatment over Mason: ECHOSTRIKE, The Sound of Silence.",
+      },
+      {
+        id: "turn",
+        kind: "still" as const,
+        src: "/media/echostrike/still-11.jpg",
+        poster: "/media/echostrike/still-11.jpg",
+        title: "Turn",
+        caption: "Something is off",
+        alt: "Close-up of Ian as his expression hardens, gold eyes catching the light.",
+      },
+      {
+        id: "close",
+        kind: "still" as const,
+        src: "/media/echostrike/still-19.jpg",
+        poster: "/media/echostrike/still-19.jpg",
+        title: "The Silence",
+        caption: "Opposing force",
+        alt: "The Silence stand in formation on a rain-soaked city street at night, visors glowing violet.",
+      },
+    ],
+  },
   workflowIntro:
     "The production process is directed, not automated. AI tools generate candidates. Creative direction decides what survives. Responsibility at each stage stays with me.",
   stages: [
