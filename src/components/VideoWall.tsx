@@ -27,6 +27,7 @@ type Props = {
   backgroundAlt: string;
   logo: string;
   youtube: string;
+  handle: string;
   episode: Episode;
   characters: Character[];
 };
@@ -38,7 +39,7 @@ function formatTime(seconds: number) {
   return `${m}:${s.toString().padStart(2, "0")}`;
 }
 
-export function VideoWall({ background, backgroundAlt, logo, youtube, episode, characters }: Props) {
+export function VideoWall({ background, backgroundAlt, logo, youtube, handle, episode, characters }: Props) {
   const [mode, setMode] = useState<"video" | "characters">("video");
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -293,6 +294,9 @@ export function VideoWall({ background, backgroundAlt, logo, youtube, episode, c
             Watch now
           </a>
         </div>
+        <a className="es-wall-handle" href={youtube} target="_blank" rel="noreferrer">
+          {handle}
+        </a>
 
         <div className="es-wall-meta">
           {isVideo ? (

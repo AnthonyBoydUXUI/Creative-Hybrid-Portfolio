@@ -819,6 +819,9 @@ export const echoStrikeCase = {
   displayTitle: "ECHOSTRIKE",
   eyebrow: "Original animated series · 2026 – Present",
   youtube: "https://youtube.com/@echostrikeseries?si=cLDdPAwmKlIljcrt",
+  channelHandle: "@echostrikeseries",
+  channelNote:
+    "The series lives on the ECHOSTRIKE channel. This case study does not invent view counts, awards, or a completed season.",
   heroMeta: [
     { label: "Role", value: "Creative Direction / Character Design" },
     { label: "Project", value: "Independent animated series" },
@@ -1035,7 +1038,6 @@ export const echoStrikeCase = {
   ],
   outcomes: [
     "Season 01 is in production. Episode 02, Something Feels Off, is published as a 20-second vertical episode and is the hero on this page.",
-    "The series lives on the ECHOSTRIKE channel. This case study does not invent view counts, awards, or a completed season.",
   ],
   episodeAlt:
     "Season 01, Episode 02 — Something Feels Off. Twenty seconds. Two friends sit above the city at dusk. The series title appears. The mood shifts on Ian’s face. The camera finds the city, then The Silence standing in the rain. Dialogue and score are in the video; this text is the visual alternative. Major Season 01 plot is not described here.",

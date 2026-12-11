@@ -1113,10 +1113,39 @@ select {
   margin: 0;
 }
 
-.es-link-note {
-  margin: 0.65rem 0 0;
+.es-channel {
+  display: grid;
+  justify-items: start;
+  gap: 0.45rem;
+  max-width: 36rem;
+}
+
+.es-channel .eyebrow {
+  margin: 0.35rem 0 0;
+}
+
+.es-handle {
+  display: inline-block;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  text-decoration: none;
+}
+
+.es-handle:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.es-channel-note {
+  margin: 0.15rem 0 0;
   color: var(--muted);
-  font-size: 0.9375rem;
+  font-size: 0.9875rem;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .es-beats {
@@ -1577,6 +1606,21 @@ select {
 .es-cta-btn:focus-visible {
   outline: 2px solid #f3f0ea;
   outline-offset: 3px;
+}
+
+.es-wall-handle {
+  margin: 0.15rem 0 0;
+  color: #f3f0ea;
+  font-size: 1.125rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.es-wall-handle:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
 }
 
 .es-wall-meta {

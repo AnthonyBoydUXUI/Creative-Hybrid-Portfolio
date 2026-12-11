@@ -17,12 +17,18 @@ export function EchoStrikeBody() {
           style={{ width: "min(28rem, 100%)", height: "auto" }}
         />
       </p>
-      <p className="es-links">
-        <a className="btn btn-primary" href={es.youtube} target="_blank" rel="noreferrer">
-          Watch now
+      <div className="es-channel">
+        <p className="es-links">
+          <a className="btn btn-primary" href={es.youtube} target="_blank" rel="noreferrer">
+            Watch now
+          </a>
+        </p>
+        <p className="eyebrow">YouTube</p>
+        <a className="es-handle" href={es.youtube} target="_blank" rel="noreferrer">
+          {es.channelHandle}
         </a>
-      </p>
-      <p className="es-link-note">Official series channel · @echostrikeseries</p>
+        <p className="es-channel-note">{es.channelNote}</p>
+      </div>
 
       <section>
         <h2>Project overview</h2>
