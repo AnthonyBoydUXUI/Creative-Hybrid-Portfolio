@@ -151,6 +151,7 @@ export function VideoWall({ background, backgroundAlt, logo, youtube, handle, ep
         </div>
         <div className="es-wall-cloud es-wall-cloud-a" />
         <div className="es-wall-cloud es-wall-cloud-b" />
+        <div className="es-wall-cloud es-wall-cloud-c" />
       </div>
       <p className="sr-only">{backgroundAlt}</p>
 
