@@ -30,22 +30,10 @@ export function EchoStrikeBody() {
         <p className="es-channel-note">{es.channelNote}</p>
       </div>
 
-      <section>
-        <h2>Project overview</h2>
-        {es.overview.map((paragraph) => (
-          <p className="prose" key={paragraph.slice(0, 40)}>
-            {paragraph}
-          </p>
-        ))}
-      </section>
-
-      <section>
-        <h2>From comic to micro-series</h2>
-        {es.origin.map((paragraph) => (
-          <p className="prose" key={paragraph.slice(0, 40)}>
-            {paragraph}
-          </p>
-        ))}
+      <section className="es-chapter">
+        <p className="eyebrow">{es.chapter.kicker}</p>
+        <h2>{es.chapter.title}</h2>
+        <p className="es-chapter-lede">{es.chapter.lede}</p>
         <figure className="es-comic">
           <div className="es-comic-frame">
             <div className="es-comic-sheet">
@@ -54,21 +42,27 @@ export function EchoStrikeBody() {
                 alt={es.comic.alt}
                 width={es.comic.width}
                 height={es.comic.height}
-                sizes="(max-width: 700px) 58rem, 68rem"
+                sizes="(max-width: 700px) 928px, 1100px"
+                quality={90}
               />
             </div>
           </div>
           <figcaption>
             <p className="eyebrow">{es.comic.kicker}</p>
-            <strong>{es.comic.title}</strong>
-            <span>{es.comic.caption}</span>
           </figcaption>
         </figure>
-      </section>
-
-      <section>
-        <h2>Character development and visual identity</h2>
-        <p className="prose">{es.charactersIntro}</p>
+        <h3>Project overview</h3>
+        {es.overview.map((paragraph) => (
+          <p className="prose" key={paragraph.slice(0, 40)}>
+            {paragraph}
+          </p>
+        ))}
+        <h3>From comic to micro-series</h3>
+        {es.origin.map((paragraph) => (
+          <p className="prose" key={paragraph.slice(0, 40)}>
+            {paragraph}
+          </p>
+        ))}
       </section>
 
       <section>
