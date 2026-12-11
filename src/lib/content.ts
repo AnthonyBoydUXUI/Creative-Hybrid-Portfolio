@@ -837,8 +837,17 @@ export const echoStrikeCase = {
     "The original concept was developed with my sons as a comic. After they watched the first animated concept, my 12-year-old suggested the 20-second episodic format — short enough to finish, long enough to carry a feeling.",
     "That constraint became the production rule: every shot, expression, movement, and line of dialogue must serve a purpose. Season 01 is being built inside that limit, one published beat at a time.",
   ],
+  comic: {
+    src: "/media/echostrike/chapter-01.jpg",
+    width: 714,
+    height: 472,
+    kicker: "Original comic",
+    title: "Chapter 01 — The Sound of Silence",
+    caption: "The manga draft the micro-series grows from.",
+    alt: "Original ECHOSTRIKE Chapter 01 comic: a ten-page color spread introducing the Echo Crew and the world the micro-series grows from.",
+  },
   charactersIntro:
-    "Visual identity started with character sheets: silhouette, face, palette, and costume as one system. Roles come from the original Echo Crew comic — the same names and functions carried into the series. The sheets in the viewer above are the approved production designs, not regenerated for this case study.",
+    "Visual identity started with character sheets: silhouette, face, palette, and costume as one system.",
   characters: [
     {
       name: "Ian",
