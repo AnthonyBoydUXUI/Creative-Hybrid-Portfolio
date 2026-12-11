@@ -847,7 +847,6 @@ export const echoStrikeCase = {
     width: 2856,
     height: 1888,
     kicker: "Original comic",
-    note: "Scroll sideways to read the ten pages.",
     alt: "Original ECHOSTRIKE Chapter 01 comic: a ten-page color spread introducing the Echo Crew and the world the micro-series grows from.",
   },
   characters: [
