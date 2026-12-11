@@ -1092,17 +1092,19 @@ select {
 }
 
 .es-banner {
+  position: relative;
   margin: 0;
-  border-radius: 16px;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 3.25 / 1;
+  border-radius: 12px;
   overflow: hidden;
   background: #071018;
-  max-width: 100%;
 }
 
 .es-banner img {
-  display: block;
-  width: 100%;
-  height: auto;
+  object-fit: cover;
+  object-position: center;
 }
 
 .es-comic {
@@ -1727,6 +1729,10 @@ select {
 }
 
 @media (max-width: 700px) {
+  .es-banner {
+    aspect-ratio: 2.6 / 1;
+  }
+
   .es-compare {
     grid-template-columns: 1fr;
   }
